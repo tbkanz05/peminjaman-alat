@@ -1,0 +1,45 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah User')
+
+@section('content')
+<h1 class="text-2xl font-bold mb-4">Tambah User</h1>
+
+<form action="{{ route('users.store') }}" method="POST" class="space-y-4 bg-gray-800 p-4 rounded">
+    @csrf
+    <div>
+        <label class="block mb-1">Nama</label>
+        <input type="text" name="name" class="w-full p-2 rounded text-black" value="{{ old('name') }}">
+        @error('name') <p class="text-red-500">{{ $message }}</p> @enderror
+    </div>
+
+    <div>
+        <label class="block mb-1">Email</label>
+        <input type="email" name="email" class="w-full p-2 rounded text-black" value="{{ old('email') }}">
+        @error('email') <p class="text-red-500">{{ $message }}</p> @enderror
+    </div>
+
+    <div>
+        <label class="block mb-1">Password</label>
+        <input type="password" name="password" class="w-full p-2 rounded text-black">
+        @error('password') <p class="text-red-500">{{ $message }}</p> @enderror
+    </div>
+
+    <div>
+        <label class="block mb-1">Konfirmasi Password</label>
+        <input type="password" name="password_confirmation" class="w-full p-2 rounded text-black">
+    </div>
+
+    <div>
+        <label class="block mb-1">Role</label>
+        <select name="role" class="w-full p-2 rounded text-black">
+            <option value="admin" {{ old('role')=='admin' ? 'selected' : '' }}>Admin</option>
+            <option value="petugas" {{ old('role')=='petugas' ? 'selected' : '' }}>Petugas</option>
+            <option value="peminjam" {{ old('role')=='peminjam' ? 'selected' : '' }}>Peminjam</option>
+        </select>
+        @error('role') <p class="text-red-500">{{ $message }}</p> @enderror
+    </div>
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Simpan</button>
+</form>
+@endsection
