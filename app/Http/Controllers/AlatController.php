@@ -51,7 +51,7 @@ class AlatController extends Controller
             'kondisi'
         ]));
 
-        return redirect()->route('alat.index')
+        return redirect()->route('admin.alat.index')
             ->with('success', 'Alat berhasil ditambahkan');
     }
 
@@ -79,7 +79,7 @@ class AlatController extends Controller
             'kondisi'
         ]));
 
-        return redirect()->route('alat.index')
+        return redirect()->route('admin.alat.index')
             ->with('success', 'Alat berhasil diperbarui');
     }
 
@@ -88,7 +88,7 @@ class AlatController extends Controller
     {
         $alat->delete();
 
-        return redirect()->route('alat.index')
+        return redirect()->route('admin.alat.index')
             ->with('success', 'Alat berhasil dihapus');
     }
 }

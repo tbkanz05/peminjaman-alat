@@ -9,7 +9,7 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, ...$roles)
     {
-        if (!auth()->check() || !in_array(auth()->user()->role, $roles)) {
+        if (!auth()->check() || !in_array(strtolower(auth()->user()->role), array_map('strtolower', $roles))) {
             abort(403);
         }
 

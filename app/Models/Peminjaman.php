@@ -2,43 +2,35 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Peminjaman extends Model
 {
+    use HasFactory;
+
+    // Pakai tabel yang benar
     protected $table = 'peminjaman';
 
     protected $fillable = [
         'user_id',
-        'nama_peminjam',
-        'no_hp',
+        'alat_id',
+        'jumlah',
         'tanggal_pinjam',
         'tanggal_kembali',
-        'status'
+        'status',
+        'tanggal_pengembalian',
+        'denda',
+        'status_denda',
     ];
 
-    // Relasi ke user
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
-    // Relasi ke detail peminjaman
-    public function detail()
-    {
-        return $this->hasMany(DetailPeminjaman::class);
-    }
-
-    // Relasi ke alat melalui detail peminjaman
     public function alat()
     {
-        return $this->hasOneThrough(
-            Alat::class,
-            DetailPeminjaman::class,
-            'peminjaman_id', // FK detail ke peminjaman
-            'id',            // PK alat
-            'id',            // PK peminjaman
-            'alat_id'        // FK detail ke alat
-        );
+        return $this->belongsTo(Alat::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

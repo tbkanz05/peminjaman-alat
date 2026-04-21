@@ -4,7 +4,7 @@
 @section('content')
 <h1 class="text-2xl font-bold mb-4">Tambah Kategori</h1>
 
-<form action="{{ route('kategori.store') }}" method="POST" class="bg-gray-800 p-4 rounded">
+<form action="{{ route('admin.kategori.store') }}" method="POST" class="bg-gray-800 p-4 rounded">
     @csrf
     <div class="mb-2">
         <label class="block mb-1">Nama Kategori</label>

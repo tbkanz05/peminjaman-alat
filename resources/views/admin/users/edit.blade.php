@@ -6,7 +6,7 @@
 @section('content')
 <h1 class="text-2xl font-bold mb-4">Edit User</h1>
 
-<form action="{{ route('users.update', $user->id) }}" method="POST" class="space-y-4 bg-gray-800 p-4 rounded">
+<form action="{{ route('admin.users.update', $user->id) }}" method="POST" class="space-y-4 bg-gray-800 p-4 rounded">
     @csrf
     @method('PUT')
 

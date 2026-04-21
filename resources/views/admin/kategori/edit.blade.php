@@ -4,7 +4,7 @@
 @section('content')
 <h1 class="text-2xl font-bold mb-4">Edit Kategori</h1>
 
-<form action="{{ route('kategori.update', $kategori) }}" method="POST" class="bg-gray-800 p-4 rounded">
+<form action="{{ route('admin.kategori.update', $kategori) }}" method="POST" class="bg-gray-800 p-4 rounded">
     @csrf
     @method('PUT')
     <div class="mb-2">
